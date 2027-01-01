@@ -10,6 +10,16 @@ Play local audio, navigate listening history and edit playlists with undo and re
 
 ![LoopDeck sample session](preview.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Local files or ambient sounds"] --> N1["LinkedList playlist"] --> N2["Selected track"] --> N3["Browser audio playback"]
+    N1 <--> N4["Undo and redo stacks"]
+    N2 <--> N5["Back and forward stacks"]
+    N1 --> N6["Ordered CSV of track names"]
+```
+
 ## Using the app
 
 Choose one of 12 ambient sounds, select multiple local songs with **Add songs**, or import audio from a folder with **Add folder** on supported browsers. You can add more tracks at any time. Restore sounds adds back any missing samples without removing your songs. The built-in examples are locally generated noise textures, with no music recordings. Playback depends on browser codec support. Use the up and down controls to reorder tracks, shuffle the list, or remove an item. Undo and redo operate on edits. Back and forward follow listening history independently.
