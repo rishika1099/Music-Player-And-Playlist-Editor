@@ -20,6 +20,22 @@ flowchart TD
     N1 --> N6["Ordered CSV of track names"]
 ```
 
+## How Java works in this app
+
+[App.java](src/main/java/App.java) implements the data structures and exports methods with `@JSExport`. The [Maven build](pom.xml) uses TeaVM to compile Java bytecode into [engine.js](docs/engine.js). The [browser interface](docs/app.js) imports that module as `api`, so visitors can run the Java logic without installing a JVM.
+
+**Undo a playlist edit**
+
+1. Before changing the order, `remember()` saves a copy of the Java `LinkedList` of track IDs on the undo stack.
+2. When you click **Undo**, JavaScript calls `api.edit()`. Java moves the current list to the redo stack and restores the previous list.
+3. The interface reads `api.state()` to redraw the playlist. Only IDs move through the stacks. The browser keeps the audio URLs and plays the selected track.
+
+From [App.java](src/main/java/App.java#L13)
+
+```java
+undo.push(new LinkedList<>(playlist));
+```
+
 ## Using the app
 
 Choose one of 12 ambient sounds, select multiple local songs with **Add songs**, or import audio from a folder with **Add folder** on supported browsers. You can add more tracks at any time. Restore sounds adds back any missing samples without removing your songs. The built-in examples are locally generated noise textures, with no music recordings. Playback depends on browser codec support. Use the up and down controls to reorder tracks, shuffle the list, or remove an item. Undo and redo operate on edits. Back and forward follow listening history independently.
