@@ -1,5 +1,9 @@
 # LoopDeck
 
+**Subject**  Java Programming
+
+**Concepts**  LinkedList playlists, ArrayDeque stacks for undo and redo, and two-stack history navigation
+
 Play local audio, navigate listening history and edit playlists with undo and redo.
 
 **[Open the live app](https://rishika1099.github.io/Music-Player-And-Playlist-Editor/)** | [Java source](src/main/java/App.java) | [Tests](src/test/java/AppTest.java)
