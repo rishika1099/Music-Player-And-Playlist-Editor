@@ -87,20 +87,63 @@ function noise(index) {
   word(34, 16);
   label(36, "data");
   long(40, n * 2);
-  let last = 0;
+  // Independent envelopes, filter bands and random transients give each texture a distinct profile.
+  let low = 0,
+    deep = 0,
+    mid = 0,
+    crackle = 0,
+    flutter = 0,
+    rumble = 0;
   for (let k = 0; k < n; k++) {
-    const beta = [0.058, 0.48, 0.012][index];
-    last += (Math.random() * 2 - 1 - last) * beta;
-    const swell =
-      index === 0 ? 0.58 + 0.32 * Math.sin((k / rate) * 0.91) : 0.75;
-    v.setInt16(
-      44 + 2 * k,
-      last *
-        swell *
-        [19000, 4500, 31000][index] *
-        Math.min(1, k / 2000, (n - k) / 2000),
-      true,
-    );
+    const t = k / rate,
+      white = Math.random() * 2 - 1;
+    low += 0.052 * (white - low);
+    mid += 0.41 * (white - mid);
+    deep += 0.009 * (low - deep);
+    flutter += 0.00016 * (white - flutter);
+    crackle = Math.random() < 0.0008 ? Math.random() * 0.5 : crackle * 0.982;
+    rumble = Math.random() < 0.00005 ? 0.9 : rumble * 0.99996;
+    let sample;
+    switch (index) {
+      case 0:
+        sample = (low + 0.17 * mid) * (0.58 + 0.32 * Math.sin(t * 0.91));
+        break;
+      case 1:
+        sample = mid * 0.25 + crackle * white * 0.3;
+        break;
+      case 2:
+        sample = deep * (1.8 + Math.sin(t * 1.8) * 0.7);
+        break;
+      case 3:
+        sample = white * 0.115;
+        break;
+      case 4:
+        sample = deep * 2.15;
+        break;
+      case 5:
+        sample = 0.55 * low + white * 0.04 + deep * 0.6;
+        break;
+      case 6:
+        sample = low * 0.36 + crackle * white * 1.4;
+        break;
+      case 7:
+        sample = (white - mid) * 0.14;
+        break;
+      case 8:
+        sample = low * 0.5 + deep * (0.2 + rumble * 3);
+        break;
+      case 9:
+        sample = (mid - low) * (0.18 + 0.12 * Math.sin(t * 6));
+        break;
+      case 10:
+        sample = low * (0.5 + Math.max(-0.4, Math.min(0.4, flutter * 55)));
+        break;
+      default:
+        sample = deep * 1.5 + low * (0.3 + 0.22 * Math.sin(t * 31));
+        break;
+    }
+    const fade = Math.min(1, k / 2000, (n - k) / 2000);
+    v.setInt16(44 + 2 * k, Math.tanh(sample) * 14500 * fade, true);
   }
   return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
 }
@@ -109,9 +152,20 @@ function track(name, url, source) {
   files.set(id, { name, url, source });
   return id;
 }
-const samples = ["Shore wash", "Soft rain", "Low wind"].map((name, i) =>
-  track(name, noise(i), "Ambient sample"),
-);
+const samples = [
+  "Shore wash",
+  "Soft rain",
+  "Low wind",
+  "White noise",
+  "Brown noise",
+  "Pink haze",
+  "Fire crackle",
+  "High air",
+  "Distant thunder",
+  "Sprinkler",
+  "Rustling leaves",
+  "Cabin hum",
+].map((name, i) => track(name, noise(i), "Ambient sample"));
 api.add(samples.join(","));
 const time = (seconds) =>
   Number.isFinite(seconds)
@@ -224,6 +278,7 @@ function add(incoming) {
   if (!ids.length) return notify("Choose audio files");
   api.add(ids.join(","));
   render();
+  $("tracks").scrollTop = $("tracks").scrollHeight;
   notify(ids.length + " added");
 }
 $("upload").onchange = (e) => {
@@ -242,3 +297,22 @@ $("export").onclick = () =>
     ...status().ids.map((id, i) => [i + 1, files.get(id).name]),
   ]);
 render();
+
+$("more").onclick = () => $("upload").click();
+$("folder").onclick = () => $("directory").click();
+$("directory").onchange = (e) => {
+  add(e.target.files);
+  e.target.value = "";
+};
+$("samples").onclick = () => {
+  const missing = samples.filter((id) => !status().ids.includes(id));
+  if (missing.length) {
+    api.add(missing.join(","));
+    render();
+  }
+  notify(
+    missing.length
+      ? missing.length + " sounds restored"
+      : "All 12 sounds are already in the playlist",
+  );
+};

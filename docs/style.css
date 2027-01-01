@@ -457,3 +457,12 @@ dialog::backdrop {
     width: 140px;
   }
 }
+
+#tracks {
+  max-height: 480px;
+  overflow: auto;
+  scrollbar-color: var(--accent) var(--card);
+}
+.tools {
+  flex-wrap: wrap;
+}

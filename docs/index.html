@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>LoopDeck</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -22,7 +23,7 @@
             <path d="M3 10v4M8 5v14m5-17v20m5-15v10m4-7v4" /></svg
           >LoopDeck
         </div>
-        <button id="add" class="primary">+ Add audio</button
+        <button id="add" class="primary">+ Add songs</button
         ><input type="file" id="upload" multiple hidden accept="audio/*" />
       </div>
     </header>
@@ -30,7 +31,10 @@
       <div class="row top">
         <div>
           <h1>Listening room</h1>
-          <p>Drop in audio files or try the ambient sound samples.</p>
+          <p>
+            Add multiple songs or a folder, or play the 12 built-in ambient
+            sounds.
+          </p>
         </div>
       </div>
       <div class="columns">
@@ -89,6 +93,12 @@
           <div class="actions tools">
             <button id="undo">↶ Undo</button><button id="redo">↷ Redo</button
             ><button id="export">Export list</button>
+          </div>
+          <div class="actions tools">
+            <button id="more" class="primary">+ Add songs</button>
+            <button id="folder">Add folder</button>
+            <input type="file" id="directory" webkitdirectory multiple hidden />
+            <button id="samples">Restore sounds</button>
           </div>
           <div id="tracks"></div>
           <div class="row history">
