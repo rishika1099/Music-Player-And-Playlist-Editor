@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LoopDeck</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path d="M3 10v4M8 5v14m5-17v20m5-15v10m4-7v4" /></svg
+          >LoopDeck
+        </div>
+        <button id="add" class="primary">+ Add audio</button
+        ><input type="file" id="upload" multiple hidden accept="audio/*" />
+      </div>
+    </header>
+    <main>
+      <div class="row top">
+        <div>
+          <h1>Listening room</h1>
+          <p>Drop in audio files or try the ambient sound samples.</p>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="card stack player">
+          <div id="cover">
+            <div class="disc"></div>
+            <span id="art"></span>
+          </div>
+          <div>
+            <small id="type"></small>
+            <h2 id="title"></h2>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+          <div>
+            <input
+              id="seek"
+              aria-label="Seek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+            />
+            <div class="row">
+              <small id="time">0:00</small><small id="duration">0:00</small>
+            </div>
+          </div>
+          <div class="actions transport">
+            <button
+              title="Previous track"
+              aria-label="Previous track"
+              id="previous"
+            >
+              ◀│</button
+            ><button aria-label="Play" id="play" class="primary">▶</button
+            ><button title="Next track" aria-label="Next track" id="next">
+              │▶
+            </button>
+          </div>
+          <div class="row">
+            <button id="repeat" aria-pressed="false">Repeat off</button
+            ><label class="volume"
+              >Volume<input
+                id="volume"
+                type="range"
+                min="0"
+                max="100"
+                value="65"
+            /></label>
+          </div>
+        </section>
+        <section class="card">
+          <div class="row">
+            <h2>Playlist <span class="badge" id="count"></span></h2>
+            <button id="shuffle">Shuffle</button>
+          </div>
+          <div class="actions tools">
+            <button id="undo">↶ Undo</button><button id="redo">↷ Redo</button
+            ><button id="export">Export list</button>
+          </div>
+          <div id="tracks"></div>
+          <div class="row history">
+            <h3>History</h3>
+            <div class="actions">
+              <button id="back">← Back</button
+              ><button id="forward">Forward →</button>
+            </div>
+          </div>
+          <p>
+            <small
+              >History follows the tracks you select. Undo and redo change the
+              playlist.</small
+            >
+          </p>
+        </section>
+      </div>
+      <footer>
+        <span
+          >Audio stays in this tab. Export saves track names only. Reloading
+          clears the session.</span
+        ><a
+          href="https://github.com/rishika1099/Music-Player-And-Playlist-Editor"
+          >Source code ↗</a
+        >
+      </footer>
+    </main>
+    <div id="notice" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
